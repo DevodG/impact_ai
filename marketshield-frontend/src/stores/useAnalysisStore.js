@@ -17,7 +17,7 @@ export const useAnalysisStore = create((set, get) => ({
     try {
       const { data } = await analyzeHeadline(headline);
       set({ 
-        analysis: data,
+        analysis: { ...data, headline },   // attach headline so components can use it
         marketData: data.market_data,
         selectedSymbol: data.entities?.ticker || get().selectedSymbol,
         isAnalyzing: false
